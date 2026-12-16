@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shredz Collective</title>
+<meta name="claude:search" content="One page website for Shredz Collective, an online physique coaching team of three coaches. Visitors meet the coaches, find the coaching that suits them, see client results and send an enquiry to book a free discovery call. Black and purple bodybuilding brand site with slanted buttons, plus terms and privacy pages.">
+<meta property="og:title" content="Shredz Collective">
+<meta property="og:image" content="assets/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="Three coaches. One community. Online physique coaching with Jack, James and Dylan.">
+<meta name="description" content="Shredz Collective. Three coaches. One community. Physique, education and performance coaching with Jack, James and Dylan.">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira:ital,wght@0,400;0,600;0,800;1,800;1,900&family=Krona+One&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Layout idea: black stage, slanted parallelograms borrowed from the SC box, purple only where the eye should land */
+  --ink:#000000;
+  --panel:#0e0b12;
+  --line:#2a2233;
+  --text:#ffffff;
+  --muted:#b9b0c4;
+  --purple:#AF01FE;
+  --purple-soft:#C66BFF;
+  --display:"Saira", "Arial Narrow", system-ui, sans-serif;
+  --label:"Krona One", "Arial Black", system-ui, sans-serif;
+  --body:"Archivo", "Helvetica Neue", Arial, sans-serif;
+  --skew:-12deg;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--ink);color:var(--text);font:16px/1.6 var(--body)}
+img{max-width:100%;display:block}
+a{color:var(--purple-soft)}
+:focus-visible{outline:2px solid var(--purple-soft);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--display);font-style:italic;font-weight:900;line-height:1.02;letter-spacing:-.01em;text-transform:uppercase;text-wrap:balance;margin:0}
+h2{font-size:clamp(2rem,5vw,3.2rem)}
+h3{font-size:1.5rem}
+.label{font-family:var(--label);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--purple-soft)}
+p{margin:0}
+.lede{color:var(--muted);max-width:60ch}
+
+/* slanted buttons, the one bold idea */
+.btn{display:inline-flex;align-items:center;gap:.5em;font-family:var(--display);font-style:italic;font-weight:800;font-size:1.05rem;text-transform:uppercase;letter-spacing:.02em;text-decoration:none;color:var(--text);padding:.85em 1.6em;border:2px solid var(--purple);background:transparent;transform:skewX(var(--skew));cursor:pointer;transition:background .2s,color .2s}
+.btn>span{transform:skewX(calc(var(--skew) * -1));display:inline-block}
+.btn.solid{background:var(--purple)}
+.btn:hover{background:var(--purple);color:#fff}
+.btn.solid:hover{background:var(--purple-soft)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+nav img{height:34px;width:auto}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0}
+nav ul a{color:var(--muted);text-decoration:none;font-weight:600;font-size:.92rem}
+nav ul a:hover{color:#fff}
+nav .btn{font-size:.85rem;padding:.6em 1.1em}
+@media (max-width:820px){nav ul{display:none}}
+
+/* hero */
+.hero{padding:72px 0 56px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto auto;width:60%;height:140%;background:linear-gradient(180deg,rgba(175,1,254,.18),rgba(175,1,254,0));transform:skewX(var(--skew));pointer-events:none}
+.hero .wrap{display:grid;gap:28px;justify-items:start;position:relative}
+.hero .logo{width:min(440px,90%)}
+.hero h1{font-size:clamp(2.8rem,8.5vw,6rem)}
+.hero h1 em{color:var(--purple);font-style:italic}
+.hero .actions{display:flex;flex-wrap:wrap;gap:14px}
+.strip{display:flex;flex-wrap:wrap;gap:10px 26px;padding-top:8px}
+.strip span{font-family:var(--label);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.strip span b{color:var(--purple-soft);font-weight:400}
+
+section{padding:72px 0;border-top:1px solid var(--line)}
+.head{display:grid;gap:12px;margin-bottom:36px}
+
+/* how it works */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:step}
+@media (max-width:820px){.steps{grid-template-columns:1fr}}
+.step{background:var(--panel);border:1px solid var(--line);padding:26px 24px;display:grid;gap:10px;position:relative}
+.step::before{counter-increment:step;content:"0" counter(step);font-family:var(--display);font-style:italic;font-weight:900;font-size:2.6rem;line-height:1;color:var(--purple)}
+.step p{color:var(--muted)}
+
+/* coaches */
+.tabs{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.tab{font-family:var(--display);font-style:italic;font-weight:800;text-transform:uppercase;font-size:1.1rem;color:var(--muted);background:transparent;border:2px solid var(--line);padding:.55em 1.4em;transform:skewX(var(--skew));cursor:pointer}
+.tab span{display:inline-block;transform:skewX(calc(var(--skew) * -1))}
+.tab[aria-selected="true"]{color:#fff;border-color:var(--purple);background:rgba(175,1,254,.16)}
+.coach{display:none;grid-template-columns:minmax(220px,340px) 1fr;gap:32px;background:var(--panel);border:1px solid var(--line);padding:28px}
+.coach.on{display:grid}
+@media (max-width:760px){.coach{grid-template-columns:1fr}}
+.photo{aspect-ratio:4/5;background:linear-gradient(160deg,#1c1424,#0a070d);border:1px solid var(--line);display:grid;place-items:center;position:relative;overflow:hidden}
+.photo .mono{font-family:var(--display);font-style:italic;font-weight:900;font-size:6rem;color:rgba(175,1,254,.35)}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
+.photo small{z-index:1;background:rgba(0,0,0,.6);padding:3px 6px;position:absolute;bottom:12px;left:12px;font-family:var(--label);font-size:.6rem;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+.coach .info{display:grid;gap:16px;align-content:start}
+.bio{display:grid;gap:10px;color:#fff;max-width:68ch}
+.coach .biz{font-family:var(--label);font-size:.7rem;letter-spacing:.14em;color:var(--purple-soft);text-transform:uppercase}
+.todo{border:1px dashed #5a4a6a;color:var(--muted);padding:12px 14px;font-size:.95rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);padding:.3em .8em;font-size:.85rem;color:var(--muted)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.facts div{border-left:3px solid var(--purple);padding-left:12px}
+.facts dt{font-family:var(--label);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.facts dd{margin:4px 0 0;color:#fff}
+.facts dd.todo{padding:4px 8px;font-size:.85rem}
+
+/* fit finder */
+.finder{background:var(--panel);border:1px solid var(--line);padding:28px;display:grid;gap:22px}
+.q{display:grid;gap:12px}
+.q h3{font-size:1.2rem}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opt{font:600 .95rem var(--body);color:var(--text);background:transparent;border:1px solid var(--line);padding:.7em 1.1em;cursor:pointer;text-align:left}
+.opt:hover{border-color:var(--purple-soft)}
+.opt[aria-pressed="true"]{border-color:var(--purple);background:rgba(175,1,254,.18)}
+.result{border-left:4px solid var(--purple);padding:16px 18px;background:rgba(175,1,254,.08);display:grid;gap:8px}
+.result h3{font-size:1.6rem}
+.result p{color:var(--muted)}
+.result[hidden]{display:none}
+
+/* plans */
+.plans{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;align-items:stretch}
+@media (max-width:820px){.plans{grid-template-columns:1fr}}
+.plans .plan{padding:36px 32px;gap:18px}
+.plans .plan h3{font-size:clamp(1.8rem,3.4vw,2.6rem)}
+.plans .plan .tier{font-size:.85rem}
+.plans .plan li{font-size:1.05rem}
+.entry{margin-top:20px;grid-template-columns:1.3fr 1fr auto;gap:28px;align-items:center;background:linear-gradient(120deg,rgba(175,1,254,.22),rgba(175,1,254,.04) 70%);border-color:var(--purple)}
+.entry h3{font-size:clamp(1.5rem,3vw,2rem)}
+.entry .entry-main{display:grid;gap:10px}
+.entry .entry-cta{display:grid;gap:14px;justify-items:start}
+.entry .price{border-top:none;padding-top:0}
+.secure{border-left:3px solid var(--purple);padding:8px 12px;background:rgba(0,0,0,.35);color:var(--muted)}
+.secure b{color:#fff}
+.community-price{font-size:2.6rem!important;line-height:1;color:#fff}
+.community-price small.per{display:inline;font-size:1rem;margin-left:6px;color:var(--purple-soft)}
+@media (max-width:900px){.entry{grid-template-columns:1fr}}
+.plan{border:1px solid var(--line);background:var(--panel);padding:28px 24px;display:grid;gap:14px;align-content:start;transition:border-color .2s}
+.plan.pick{border-color:var(--purple);box-shadow:0 0 0 1px var(--purple)}
+.plan .tier{font-family:var(--label);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase}
+.plan.gold .tier{color:#e7c56b}
+.plan.silver .tier{color:#cfd3db}
+.plan.community .tier{color:var(--purple-soft)}
+.plan ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.plan li{padding-left:22px;position:relative;color:var(--muted)}
+.plan li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;background:var(--purple);transform:skewX(var(--skew))}
+.price{font-family:var(--display);font-style:italic;font-weight:800;text-transform:uppercase;font-size:1rem;color:#fff;border-top:1px solid var(--line);padding-top:14px}
+.price small{display:block;font-family:var(--body);font-style:normal;font-weight:400;text-transform:none;color:var(--muted);font-size:.85rem}
+.phases{margin-top:28px;display:grid;gap:12px}
+
+/* join */
+.joins{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media (max-width:900px){.joins{grid-template-columns:1fr}}
+.join{display:grid;grid-template-columns:120px 1fr;gap:18px;align-items:center;background:var(--panel);border:1px solid var(--line);padding:20px}
+.qr{width:120px;height:120px;display:grid;place-items:center;text-align:center;font-family:var(--label);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;background:#fff;color:#000;border:none}
+.qr.todo{background:transparent;color:var(--muted);border:1px dashed #5a4a6a}
+.join-info{display:grid;gap:10px;justify-items:start}
+.join-info h3{font-size:1.25rem}
+.join-info .btn{font-size:.85rem;padding:.6em 1.1em}
+
+/* results */
+.results{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media (max-width:820px){.results{grid-template-columns:1fr}}
+.ba{position:relative;aspect-ratio:4/5;border:1px solid var(--line);overflow:hidden;background:#0a070d;user-select:none;touch-action:none}
+.ba .before,.ba .after{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--label);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase}
+.ba .before{place-items:start;justify-content:start;padding:14px;background:linear-gradient(160deg,#17121c,#0c0a10);color:var(--muted)}
+.ba .after{place-items:start end;padding:14px;background:linear-gradient(160deg,#2a0d3a,#12061a);color:#fff;clip-path:inset(0 0 0 var(--cut,50%))}
+.ba .bar{position:absolute;top:0;bottom:0;left:var(--cut,50%);width:3px;background:var(--purple);transform:translateX(-1px)}
+.ba .knob{position:absolute;top:50%;left:var(--cut,50%);width:34px;height:34px;background:var(--purple);transform:translate(-50%,-50%) skewX(var(--skew));display:grid;place-items:center;font-weight:800}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba-cap{margin-top:10px;color:var(--muted);font-size:.9rem}
+
+/* results wall */
+.wall-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px;margin:48px 0 10px}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filter{font:600 .9rem var(--body);color:var(--muted);background:transparent;border:1px solid var(--line);padding:.5em 1em;cursor:pointer}
+.filter[aria-pressed="true"]{color:#fff;border-color:var(--purple);background:rgba(175,1,254,.18)}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-top:16px}
+.tile{position:relative;aspect-ratio:1/1;border:1px solid var(--line);background:#0a070d;cursor:pointer;padding:0;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;color:inherit;font:inherit;text-align:left}
+.tile:hover{border-color:var(--purple-soft)}
+.tile .half{display:grid;place-items:center;font-family:var(--label);font-size:.55rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);background:linear-gradient(160deg,#17121c,#0c0a10)}
+.tile .half.after{background:linear-gradient(160deg,#2a0d3a,#12061a);color:#fff}
+.tile .tag{position:absolute;left:0;right:0;bottom:0;padding:6px 8px;background:rgba(0,0,0,.72);font-size:.75rem;color:#fff;display:flex;justify-content:space-between;gap:6px}
+.tile .tag b{color:var(--purple-soft);font-weight:600}
+.tile[hidden]{display:none}
+.more-row{display:flex;justify-content:center;margin-top:22px}
+.more-row[hidden]{display:none}
+.lightbox{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.88);display:grid;place-items:center;padding:20px}
+.lightbox[hidden]{display:none}
+.lb-inner{width:min(720px,100%);background:var(--panel);border:1px solid var(--line);padding:18px;display:grid;gap:12px;position:relative}
+.lb-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lb-half{aspect-ratio:3/4;display:grid;place-items:center;font-family:var(--label);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);background:linear-gradient(160deg,#17121c,#0c0a10);border:1px solid var(--line)}
+.lb-half.after{background:linear-gradient(160deg,#2a0d3a,#12061a);color:#fff}
+.lb-cap{color:var(--muted)}
+.lb-close{position:absolute;top:6px;right:10px;background:none;border:none;color:#fff;font-size:1.8rem;cursor:pointer;line-height:1}
+
+/* community */
+.community{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}
+@media (max-width:820px){.community{grid-template-columns:1fr}}
+.teampic{margin:0;display:grid;gap:8px}
+.teampic img{border:1px solid var(--line);border-left:4px solid var(--purple)}
+.teampic figcaption{font-size:.8rem;color:var(--muted)}
+
+/* faq */
+.faq{display:grid;gap:10px;max-width:820px}
+details{border:1px solid var(--line);background:var(--panel)}
+summary{cursor:pointer;list-style:none;padding:18px 20px;font-weight:600;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--display);font-weight:800;color:var(--purple-soft);font-size:1.3rem;line-height:1}
+details[open] summary::after{content:"\2212"}
+details p{padding:0 20px 18px;color:var(--muted)}
+
+/* contact */
+.contact{display:grid;gap:22px;justify-items:start}
+.mail{font-family:var(--display);font-style:italic;font-weight:800;font-size:clamp(1.3rem,4vw,2.2rem);color:#fff;text-decoration:none;word-break:break-word}
+.mail:hover{color:var(--purple-soft)}
+.copy-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.note{font-size:.85rem;color:var(--muted)}
+
+footer{border-top:1px solid var(--line);padding:40px 0 56px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px}
+footer img{height:44px;width:auto}
+footer p{color:var(--muted);font-size:.85rem}
+
+/* footer links */
+.foot-links{display:flex;flex-wrap:wrap;gap:10px 22px}
+.foot-links a{color:var(--muted);text-decoration:none;font-weight:600;font-size:.9rem}
+.foot-links a:hover{color:#fff}
+.foot-small{width:100%;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:18px;margin-top:6px}
+
+/* terms and privacy, opened by #terms and #privacy */
+.legal{display:none;position:fixed;inset:0;z-index:60;background:var(--ink);overflow-y:auto;padding:0 0 64px}
+.legal:target{display:block}
+.legal-bar{position:sticky;top:0;background:rgba(0,0,0,.92);border-bottom:1px solid var(--line);z-index:1}
+.legal-bar .wrap{display:flex;justify-content:space-between;align-items:center;height:64px;gap:16px}
+.legal-bar img{height:30px;width:auto}
+.legal-body{max-width:760px;display:grid;gap:14px;padding-top:40px}
+.legal-body h2{font-size:clamp(2rem,6vw,3rem);margin-bottom:6px}
+.legal-body h3{font-size:1.25rem;margin-top:18px}
+.legal-body p,.legal-body li{color:var(--muted)}
+.legal-body ul{margin:0;padding-left:20px;display:grid;gap:6px}
+.legal-body b{color:#fff}
+.legal-body .todo{margin:4px 0}
+
+.draft{background:var(--purple);color:#fff;text-align:center;font-size:.8rem;font-weight:600;padding:6px 12px}
+
+/* transformations */
+.tf-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media (max-width:980px){.tf-grid{grid-template-columns:repeat(2,1fr)}}
+.tf{all:unset;cursor:pointer;display:block;background:#0d0d0d;border:1px solid var(--line);overflow:hidden;transition:border-color .2s,transform .2s}
+.tf:hover,.tf:focus-visible{border-color:var(--purple);transform:translateY(-2px)}
+.tf img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.tf-cap{display:grid;gap:2px;padding:10px 12px}
+.tf-cap b{font-family:Saira,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:#fff}
+.tf-cap span{color:var(--muted);font-size:.85rem}
+.lb-img{display:block;max-width:min(90vw,720px);max-height:78vh;width:100%;height:auto;object-fit:contain;margin:0 auto}
+</style>
+</head>
+<body>
+
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a href="#top" aria-label="Shredz Collective home"><img src="assets/logo-split.png" alt="Shredz Collective"></a>
+    <ul>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#coaches">Coaches</a></li>
+      <li><a href="#coaching">Coaching</a></li>
+      <li><a href="#results">Results</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <a class="btn solid" href="https://tally.so/r/q5BLZG"><span>Book a call</span></a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <img class="logo" src="assets/logo-stacked.png" alt="Shredz Collective. Physique, Education, Performance.">
+    <h1>Three coaches.<br><em>One community.</em></h1>
+    <p class="lede">Online physique coaching with Jack, James and Dylan. Lifestyle and fat loss, building muscle, comp prep and full transformations, all under one roof with a community behind you.</p>
+    <div class="actions">
+      <a class="btn solid" href="https://tally.so/r/q5BLZG"><span>Book a free discovery call</span></a>
+      <a class="btn" href="#fit"><span>Find your fit</span></a>
+    </div>
+    <div class="strip" aria-label="What we coach">
+      <span><b>/</b> Lifestyle</span><span><b>/</b> Offseason</span><span><b>/</b> Comp prep</span><span><b>/</b> Transformations</span>
+    </div>
+  </div>
+</header>
+
+<section id="how">
+  <div class="wrap">
+    <div class="head">
+      <span class="label">How it works</span>
+      <h2>Three steps to start</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><h3>Book a free call</h3><p>Fill in a quick 2 minute enquiry and pick your coach. We'll get back to you within 24 hours to lock in a free 30 minute discovery call on Google Meet.</p></div>
+      <div class="step"><h3>Get your plan</h3><p>After your call, your coach sends you a personal sign up link. You'll be set up in the app within minutes, with your training, nutrition and check ins built for your phase.</p></div>
+      <div class="step"><h3>Join the community</h3><p>Everything runs through our app, and you get the whole collective behind you. Three coaches, one community, no going it alone.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="coaches">
+  <div class="wrap">
+    <div class="head">
+      <span class="label">The coaches</span>
+      <h2>Meet the coaches</h2>
+      <p class="lede">Tap a coach to see their story, then book a free call with whoever suits you. Not sure who to pick? Choose "match me" on the enquiry form and we'll pair you with the right coach.</p>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Coaches">
+      <button class="tab" role="tab" id="tab-jack" aria-controls="coach-jack" aria-selected="true"><span>Jack</span></button>
+      <button class="tab" role="tab" id="tab-james" aria-controls="coach-james" aria-selected="false"><span>James</span></button>
+      <button class="tab" role="tab" id="tab-dylan" aria-controls="coach-dylan" aria-selected="false"><span>Dylan</span></button>
+    </div>
+
+    <article class="coach on" id="coach-jack" role="tabpanel" aria-labelledby="tab-jack">
+      <div class="photo"><img src="assets/coach-jack.jpg" alt="Jack Debnam"><small>Temporary photo</small></div>
+      <div class="info">
+        <span class="biz">Founding coach, Shredz Collective</span>
+        <h3>Jack Debnam</h3>
+        <div class="bio">
+          <p>I'm Jack, founder of Shredz Aesthetics and one of the founding coaches behind Shredz Collective. Bodybuilding is something I live and breathe. I've competed five times and I'm still an active IFBB competitor.</p>
+          <p>Comp prep is my biggest passion, from building the foundation to conditioning, peak week, posing and bringing you to the stage in the best condition of your life. I also love helping people build muscle, transform their lifestyle or take their first steps into bodybuilding.</p>
+          <p>I lead from the front, practise what I preach, and give my clients everything they need to get results they're proud of.</p>
+        </div>
+        <dl class="facts">
+          <div><dt>Specialties</dt><dd>Competition preparation<br>Muscle building and physique development<br>Lifestyle transformations<br>Peak week and contest presentation</dd></div>
+          <div><dt>Experience</dt><dd>10+ years in the bodybuilding industry<br>4+ years of coaching<br>Hundreds of client results</dd></div>
+          <div><dt>Comp history</dt><dd>Five time bodybuilding competitor<br>Active IFBB competitor</dd></div>
+        </dl>
+        <div><a class="btn solid" href="https://calendar.app.google/qqBew8UpYbEz5K4B6" target="_blank" rel="noopener"><span>Book a call with Jack</span></a></div>
+      </div>
+    </article>
+
+    <article class="coach" id="coach-james" role="tabpanel" aria-labelledby="tab-james">
+      <div class="photo"><img src="assets/coach-james.jpg" alt="James Fyfe"><small>Temporary photo</small></div>
+      <div class="info">
+        <span class="biz">Founding coach, Shredz Collective</span>
+        <h3>James Fyfe</h3>
+        <div class="bio">
+          <p>I'm James, an FMG Pro and one of the founding coaches behind Shredz Collective. Everything I teach I've tested on myself first, on stage and in the offseason.</p>
+          <p>I coach lifestyle clients and competitors alike, whether you want to drop fat, build muscle or step on stage for the first time. I've got a huge passion for female physiology, and I'm always looking into new research and educating myself as much as possible, so my clients get the most up to date coaching.</p>
+          <p>I'm big on structure, honest feedback and making the process feel simple, so you always know exactly what to do and why.</p>
+        </div>
+        <dl class="facts">
+          <div><dt>Specialties</dt><dd>Lifestyle transformations<br>Competition preparation<br>Fat loss and muscle building<br>Female physiology</dd></div>
+          <div><dt>Experience</dt><dd>10+ years training<br>2 years coaching<br>J3U trained coach</dd></div>
+          <div><dt>Comp history</dt><dd>2nd place, debut show<br>1st place, second show<br>Earned FMG Pro card</dd></div>
+        </dl>
+        <div><a class="btn solid" href="https://calendar.app.google/mAaeNPHskH8TH4S79"><span>Book a call with James</span></a></div>
+      </div>
+    </article>
+
+    <article class="coach" id="coach-dylan" role="tabpanel" aria-labelledby="tab-dylan">
+      <div class="photo"><img src="assets/coach-dylan.jpg" alt="Dylan Cooper"><small>Temporary photo</small></div>
+      <div class="info">
+        <span class="biz">Founding coach, Shredz Collective</span>
+        <h3>Dylan Cooper</h3>
+        <div class="bio">
+          <p>I'm Dylan, one of the founding coaches behind Shredz Collective. I've been training for over 6 years and have helped dozens of people transform their physiques across a range of goals and backgrounds.</p>
+          <p>Growing up, I was always smaller than everyone around me. At 17 I followed a mate into the gym and never looked back. My drive to grow eventually led me to the stage as a natural bodybuilder, where I've competed across multiple natural federations and earned my pro card.</p>
+          <p>I've been in your shoes. I spent years training on my own before finding a coach who believed in me and helped me reach a level I never thought possible. That experience shaped the coach I am today, and it's why I give every person the same support I was given.</p>
+          <p>Whether your goal is to lose fat, build muscle, transform your lifestyle or step on stage, I'll give you the structure, knowledge and support to get there.</p>
+        </div>
+        <dl class="facts">
+          <div><dt>Specialties</dt><dd>Lifestyle transformations<br>Fat loss and body recomposition<br>Muscle building and hypertrophy<br>Bodybuilding and physique development</dd></div>
+          <div><dt>Experience</dt><dd>6+ years of training<br>Proven client transformations</dd></div>
+          <div><dt>Comp history</dt><dd>Natural bodybuilding competitor<br>Competed across multiple natural federations<br>ANB Pro Card holder</dd></div>
+        </dl>
+        <div><a class="btn solid" href="https://tally.so/r/q5BLZG"><span>Book a call with Dylan</span></a></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="fit">
+  <div class="wrap">
+    <div class="head">
+      <span class="label">Find your fit</span>
+      <h2>Which coaching suits you?</h2>
+      <p class="lede">Two quick taps and we will point you in the right direction.</p>
+    </div>
+    <div class="finder">
+      <div class="q">
+        <h3>1. What's your main goal?</h3>
+        <div class="opts" data-q="goal">
+          <button class="opt" type="button" aria-pressed="false" data-v="lifestyle">Lose fat and feel better</button>
+          <button class="opt" type="button" aria-pressed="false" data-v="offseason">Build muscle</button>
+          <button class="opt" type="button" aria-pressed="false" data-v="prep">Get on stage</button>
+        </div>
+      </div>
+      <div class="q">
+        <h3>2. How much support do you want?</h3>
+        <div class="opts" data-q="support">
+          <button class="opt" type="button" aria-pressed="false" data-v="gold">A face to face call every week</button>
+          <button class="opt" type="button" aria-pressed="false" data-v="silver">Detailed video feedback on my check in</button>
+          <button class="opt" type="button" aria-pressed="false" data-v="community">A program and the community, I'm self driven</button>
+        </div>
+      </div>
+      <div class="result" id="result" hidden aria-live="polite">
+        <span class="label">Your fit</span>
+        <h3 id="result-title"></h3>
+        <p id="result-text"></p>
+        <div><a class="btn solid" id="result-btn" href="https://tally.so/r/q5BLZG"><span>Book a free discovery call</span></a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="coaching">
+  <div class="wrap">
+    <div class="head">
+      <span class="label">Coaching</span>
+      <h2>Choose your coaching</h2>
+      <p class="lede">Gold and Silver are full 1:1 coaching, with your training, nutrition and weekly check ins. The difference is how you get your feedback. Want to start smaller? Community is the easy way in.</p>
+    </div>
+    <div class="plans">
+      <div class="plan gold" id="plan-gold">
+        <span class="tier">Gold</span>
+        <h3>Weekly 1:1 call</h3>
+        <ul>
+          <li>A live video call with your coach every week</li>
+          <li>Custom training and nutrition</li>
+          <li>Weekly check in built for your phase</li>
+          <li>Full app and community access</li>
+        </ul>
+        <p class="price">Pricing on your call<small>We go through it on your free discovery call.</small></p>
+      </div>
+      <div class="plan silver" id="plan-silver">
+        <span class="tier">Silver</span>
+        <h3>Weekly video review</h3>
+        <ul>
+          <li>Your coach reviews your check in by video every week</li>
+          <li>Custom training and nutrition</li>
+          <li>Weekly check in built for your phase</li>
+          <li>Full app and community access</li>
+        </ul>
+        <p class="price">Pricing on your call<small>We go through it on your free discovery call.</small></p>
+      </div>
+      
+    </div>
+
+    <div class="plan community entry" id="plan-community">
+      <div class="entry-main">
+        <span class="tier">Community</span>
+        <h3>Not ready for 1:1 yet? Start here.</h3>
+        <p class="lede">The easiest way to get started with Shredz. Pick a 12 week program in the app, get a meal plan and macro targets, a fortnightly check in with your coach, the classroom learning library and the whole community behind you, at a price that's easy to say yes to. See how we run things, and move up to Silver or Gold when you're ready.</p>
+        <p class="secure"><b>Your spot is secured.</b> Coaching spots are limited. As a Community member you skip the waitlist and move straight up to Silver or Gold whenever you're ready, with no need to go through sign up again.</p>
+      </div>
+      <ul>
+        <li>Choose from 12 week programs in the app</li>
+        <li>A meal plan and macro targets for your goal</li>
+        <li>Fortnightly check in with a written response and changes</li>
+        <li>Full community access, including Q&amp;As with all three coaches</li>
+        <li>Full access to the classroom learning library</li>
+        <li>Priority access to 1:1 coaching</li>
+      </ul>
+      <div class="entry-cta">
+        <p class="price community-price">$35.99<small class="per">per week</small><small>12 week minimum. The easy way to start with Shredz.</small></p>
+        <a class="btn solid" href="#join-community"><span>Start with Community</span></a>
+      </div>
+    </div>
+    <div class="phases">
+      <span class="label">Check ins built for your phase</span>
+      <div class="chips">
+        <span class="chip">Lifestyle</span><span class="chip">Offseason</span><span class="chip">Enhanced</span><span class="chip">Prep</span><span class="chip">Prep Enhanced</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="results">
+  <div class="wrap">
+    <div class="head">
+      <span class="label">Results</span>
+      <h2>Client transformations</h2>
+      <p class="lede">Real clients, real results. Fat loss, muscle gain and stage ready, all coached by Shredz Collective. Tap any photo to see it bigger.</p>
+    </div>
+    <div class="tf-grid">
+      <button class="tf" type="button" data-src="assets/results/james.jpg" data-cap="James, 130 weeks. Lean to stage ready.">
+        <img src="assets/results/james.jpg" alt="James before and after, 130 weeks" loading="lazy">
+        <span class="tf-cap"><b>James</b><span>130 weeks &middot; Lean to stage ready</span></span>
+      </button>
+      <button class="tf" type="button" data-src="assets/results/caine.jpg" data-cap="Caine, 82 weeks. 116kg to 74kg.">
+        <img src="assets/results/caine.jpg" alt="Caine before and after, 82 weeks" loading="lazy">
+        <span class="tf-cap"><b>Caine</b><span>82 weeks &middot; 116kg to 74kg</span></span>
+      </button>
+      <button class="tf" type="button" data-src="assets/results/ethan.jpg" data-cap="Ethan, 111 weeks. 84kg to 74kg.">
+        <img src="assets/results/ethan.jpg" alt="Ethan before and after, 111 weeks" loading="lazy">
+        <span class="tf-cap"><b>Ethan</b><span>111 weeks &middot; 84kg to 74kg</span></span>
+      </button>
+      <button class="tf" type="button" data-src="assets/results/richie.jpg" data-cap="Richie, 90 weeks. 94kg to 101kg.">
+        <img src="assets/results/richie.jpg" alt="Richie before and after, 90 weeks" loading="lazy">
+        <span class="tf-cap"><b>Richie</b><span>90 weeks &middot; 94kg to 101kg</span></span>
+      </button>
+      <button class="tf" type="button" data-src="assets/results/callum.jpg" data-cap="Callum, 67 weeks. Lean and conditioned.">
+        <img src="assets/results/callum.jpg" alt="Callum before and after, 67 weeks" loading="lazy">
+        <span class="tf-cap"><b>Callum</b><span>67 weeks &middot; Lean and conditioned</span></span>
+      </button>
+      <button class="tf" type="button" data-src="assets/results/deegan.jpg" data-cap="Deegan, 30 weeks. 84kg to 65kg.">
+        <img src="assets/results/deegan.jpg" alt="Deegan before and after, 30 weeks" loading="lazy">
+        <span class="tf-cap"><b>Deegan</b><span>30 weeks &middot; 84kg to 65kg</span></span>
+      </button>
+      <button class="tf" type="button" data-src="assets/results/lauren.jpg" data-cap="Lauren, 109 weeks. Shape and glutes.">
+        <img src="assets/results/lauren.jpg" alt="Lauren before and after, 109 weeks" loading="lazy">
+        <span class="tf-cap"><b>Lauren</b><span>109 weeks &middot; Shape and glutes</span></span>
+      </button>
+      <button class="tf" type="button" data-src="assets/results/tamara.jpg" data-cap="Tamara, 9 weeks. 54.7kg to 57.2kg.">
+        <img src="assets/results/tamara.jpg" alt="Tamara before and after, 9 weeks" loading="lazy">
+        <span class="tf-cap"><b>Tamara</b><span>9 weeks &middot; 54.7kg to 57.2kg</span></span>
+      </button>
+      <button class="tf" type="button" data-src="assets/results/brooke.jpg" data-cap="Brooke, 44 weeks. 69.2kg to 60kg.">
+        <img src="assets/results/brooke.jpg" alt="Brooke before and after, 44 weeks" loading="lazy">
+        <span class="tf-cap"><b>Brooke</b><span>44 weeks &middot; 69.2kg to 60kg</span></span>
+      </button>
+      <button class="tf" type="button" data-src="assets/results/reece.jpg" data-cap="Reece, 15 weeks. 89kg to 87kg.">
+        <img src="assets/results/reece.jpg" alt="Reece before and after, 15 weeks" loading="lazy">
+        <span class="tf-cap"><b>Reece</b><span>15 weeks &middot; 89kg to 87kg</span></span>
+      </button>
+      <button class="tf" type="button" data-src="assets/results/jordan.jpg" data-cap="Jordan, 19 weeks. 100.3kg to 85.7kg.">
+        <img src="assets/results/jordan.jpg" alt="Jordan before and after, 19 weeks" loading="lazy">
+        <span class="tf-cap"><b>Jordan</b><span>19 weeks &middot; 100.3kg to 85.7kg</span></span>
+      </button>
+      <button class="tf" type="button" data-src="assets/results/liam.jpg" data-cap="Liam, 8 weeks. 87.4kg to 79.4kg.">
+        <img src="assets/results/liam.jpg" alt="Liam before and after, 8 weeks" loading="lazy">
+        <span class="tf-cap"><b>Liam</b><span>8 weeks &middot; 87.4kg to 79.4kg</span></span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Transformation">
+  <div class="lb-inner">
+    <button class="lb-close" type="button" id="lb-close" aria-label="Close">&times;</button>
+    <img class="lb-img" id="lb-img" src="" alt="">
+    <p class="lb-cap" id="lb-cap"></p>
+  </div>
+</div>
+
+<section id="community">
+  <div class="wrap community">
+    <div class="head" style="margin:0">
+      <span class="label">The difference</span>
+      <h2>You're joining something</h2>
+      <p class="lede">Most coaching is a check in and a program. With Shredz Collective you get three coaches and a whole community in your corner: Q&amp;As, education, wins shared every week, and people who get what you're chasing.</p>
+    </div>
+    <figure class="teampic"><img src="assets/team.jpg" alt="Dylan, James and Jack at a comp"><figcaption>Temporary photo. Team shoot coming in Tassie.</figcaption></figure>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="head">
+      <span class="label">FAQ</span>
+      <h2>Questions</h2>
+    </div>
+    <div class="faq">
+      <details><summary>How much does coaching cost?</summary><p>Community is $35.99 a week and you can join straight away. For Gold and Silver, we go through pricing on your free discovery call, with no pressure and no obligation.</p></details>
+      <details><summary>Who will my coach be?</summary><p>You choose. Book a call with the coach you like the look of, and we'll do our best to keep you with them. If we think another coach would suit your goals better, we'll let you know, but the choice is yours. It also depends on space, as each coach only takes on a limited number of clients. Not sure who to pick? <a href="https://tally.so/r/q5BLZG">Send us an enquiry</a> and we'll help you decide.</p></details>
+      <details><summary>Is it all online?</summary><p>Yes. Your training, nutrition and check ins run through our app, and calls happen on Google Meet, so you can be anywhere.</p></details>
+      <details><summary>What's a check in?</summary><p>A quick weekly update in the app with your progress, photos and how the week went. Your check in is built for your phase, whether that's lifestyle, offseason or prep.</p></details>
+      <details><summary>What's the community?</summary><p>A space in the app where every Shredz client trains alongside each other, asks questions and gets education from all three coaches.</p></details>
+      <details><summary>Can I cancel?</summary><p>Yes. There's a 12 week minimum, then it's week to week with 2 weeks notice to cancel. Need a break? Talk to your coach about pausing. The full details are in our <a href="#terms">terms</a>.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap contact">
+    <span class="label">Get in touch</span>
+    <h2>Ready when you are</h2>
+    <p class="lede">The fastest way to get started is the enquiry form. Prefer email? That works too.</p>
+    <a class="btn solid" href="https://tally.so/r/q5BLZG"><span>Send an enquiry</span></a>
+    <a class="mail" href="mailto:enquiries@shredzcollective.com">enquiries@shredzcollective.com</a>
+    <div class="copy-row">
+      <button class="btn" type="button" id="copy"><span>Copy email</span></button>
+      <span class="note" id="copied" aria-live="polite"></span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <img src="assets/logo-split.png" alt="Shredz Collective">
+    <nav class="foot-links" aria-label="Footer">
+      <a href="https://www.instagram.com/shredzcollective/">Instagram</a>
+      <a href="https://tally.so/r/q5BLZG">Enquire</a>
+      <a href="#terms">Terms</a>
+      <a href="#privacy">Privacy</a>
+    </nav>
+    <div class="foot-small">
+      <p>&copy; 2027 Shredz Collective. All rights reserved.</p>
+      <p>Physique | Education | Performance</p>
+    </div>
+  </div>
+</footer>
+
+<section class="legal" id="join-community" aria-label="Join Community">
+  <div class="legal-bar"><div class="wrap"><img src="assets/logo-split.png" alt="Shredz Collective"><a class="btn" href="#top"><span>Back to site</span></a></div></div>
+  <div class="wrap legal-body">
+    <span class="label">Community</span>
+    <h2>Join Community</h2>
+    <p class="todo"><b>Newie Community link goes here.</b> This page is a placeholder. Once the Newie Community subscription is set up, the Start with Community button will go straight to it.</p>
+    <p>$35.99 per week, 12 week minimum. Pick a 12 week program in the app, get a meal plan and macro targets, a fortnightly check in with a written response, plus full access to the community and the classroom learning library.</p>
+  </div>
+</section>
+
+<section class="legal" id="terms" aria-label="Terms and conditions">
+  <div class="legal-bar"><div class="wrap"><img src="assets/logo-split.png" alt="Shredz Collective"><a class="btn" href="#top"><span>Back to site</span></a></div></div>
+  <div class="wrap legal-body">
+    <span class="label">Terms and conditions</span>
+    <h2>Coaching terms</h2>
+    <p>These terms apply when you sign up for coaching with Shredz Collective. By signing up and paying, you agree to them.</p>
+
+    <h3>Who you're coaching with</h3>
+    <p>Shredz Collective is a team of independent coaches: Jack Debnam, James Fyfe and Dylan Cooper. Each coach runs their own coaching under the Shredz Collective name. Your coaching agreement is with the coach you sign up with.</p>
+
+    <h3>Your health comes first</h3>
+    <ul>
+      <li>Our coaching is general training and nutrition guidance. It is not medical advice, and our coaches are not doctors.</li>
+      <li>Check with your GP before starting, especially if you have a medical condition, an injury, are pregnant, or take any medication.</li>
+      <li>Tell your coach about any injuries, health conditions, medications or changes in your health, and keep them updated.</li>
+      <li>We don't supply, sell or prescribe any medication or performance enhancing substance. If you choose to use them, that's your decision, and we strongly recommend regular bloodwork and a doctor overseeing your health.</li>
+      <li>Stop training and get medical help if you feel unwell, dizzy, or have chest pain or a sudden injury.</li>
+      <li>You train and follow your plan at your own risk.</li>
+    </ul>
+
+    <h3>Payments</h3>
+    <ul>
+      <li>Coaching is paid weekly in advance through Newie, our secure payments app.</li>
+      <li>Community is $35.99 per week. For Gold and Silver, your coach confirms your price on your discovery call. If prices change, we'll give you at least 30 days notice.</li>
+      <li>If a payment fails, your coaching may be paused until it's sorted.</li>
+    </ul>
+
+    <h3>Minimum term and cancelling</h3>
+    <ul>
+      <li>All coaching (Gold, Silver and Community) has a 12 week minimum. Real results take time, and 12 weeks gives you and your coach a proper chance to get there.</li>
+      <li>After your first 12 weeks, your coaching keeps going week to week until you cancel.</li>
+      <li>To cancel, give us 2 weeks notice by emailing enquiries@shredzcollective.com. You'll be charged as normal during your notice period, and your coaching continues until it ends.</li>
+      <li>If you cancel before your 12 weeks are up, the remaining weeks of your minimum term are still payable.</li>
+    </ul>
+
+    <h3>Refunds</h3>
+    <p>We don't give refunds for coaching periods that have already started, except where Australian Consumer Law says we must. Nothing in these terms takes away your rights under Australian Consumer Law.</p>
+
+    <h3>Pausing</h3>
+    <p>Life happens, and we're very understanding. If you need to pause for a holiday, illness, injury or anything else, talk to your coach. Pauses are approved case by case, and how long you can pause for is at our discretion. While you're paused, payments are put on hold and your 12 week minimum is extended by the length of the pause.</p>
+
+    <h3>Your part</h3>
+    <ul>
+      <li>Submit your check ins on time and be honest in them. The better the information, the better the coaching.</li>
+      <li>Results depend on many things, including how closely you follow your plan, so we can't guarantee a specific result.</li>
+    </ul>
+
+    <h3>Your program</h3>
+    <p>Your training, nutrition and any resources we give you are for your own personal use. Please don't share, copy or resell them.</p>
+
+    <h3>Progress photos</h3>
+    <p>Your photos stay private between you and your coaches. We only ever share them, like on our website or Instagram, with your written OK, and you can take that OK back at any time.</p>
+
+    <h3>The community</h3>
+    <p>Keep it respectful and supportive. We may remove anyone from the community who is abusive, shares other members' information, or spams.</p>
+
+    <h3>Ending coaching</h3>
+    <p>Your coach can end coaching if payments aren't made or if someone is abusive to coaches or members. If that happens, you won't be charged for any future period.</p>
+
+    <h3>Questions</h3>
+    <p>Email enquiries@shredzcollective.com.</p>
+    <p class="note">Last updated December 2026.</p>
+  </div>
+</section>
+
+<section class="legal" id="privacy" aria-label="Privacy policy">
+  <div class="legal-bar"><div class="wrap"><img src="assets/logo-split.png" alt="Shredz Collective"><a class="btn" href="#top"><span>Back to site</span></a></div></div>
+  <div class="wrap legal-body">
+    <span class="label">Privacy policy</span>
+    <h2>Your privacy</h2>
+    <p>Shredz Collective takes your privacy seriously. This policy explains what we collect, why, and what we do with it. We handle personal information in line with the Australian Privacy Principles.</p>
+
+    <h3>What we collect</h3>
+    <ul>
+      <li><b>Contact details:</b> your name, email, phone number, Instagram handle and where you're based.</li>
+      <li><b>Coaching details:</b> your goals, training history, body measurements, weights, check ins and progress photos.</li>
+      <li><b>Health information:</b> anything you choose to share, like injuries, medical conditions, medications, blood pressure, heart rate and bloodwork.</li>
+      <li><b>Payment details:</b> payments go through Newie, which uses Stripe. We never see or store your full card number.</li>
+    </ul>
+
+    <h3>Why we collect it</h3>
+    <p>To reply to your enquiry, coach you safely, run your check ins, manage billing, and improve our coaching. Health information is sensitive, so we only collect it with your consent and only what we need to coach you.</p>
+
+    <h3>Who sees it</h3>
+    <ul>
+      <li>Your coach.</li>
+      <li>The other Shredz Collective coaches, only when needed, like matching you with the right coach or covering when your coach is away.</li>
+      <li>The services we use to run our coaching: Coach Vault (our coaching app), Newie and Stripe (payments), Google Workspace (email and video calls) and Tally (our enquiry form). Some of these may store information outside Australia.</li>
+    </ul>
+    <p>We never sell your information.</p>
+
+    <h3>Photos and results</h3>
+    <p>We never share your photos or results publicly without your written OK.</p>
+
+    <h3>Keeping it safe</h3>
+    <p>We store your information in secure, password protected systems and keep it for as long as you're a client and as long as we need it for legal and tax reasons. After that, we delete it.</p>
+
+    <h3>Emails from us</h3>
+    <p>We'll only send you updates or offers if you're happy for us to, and you can unsubscribe at any time.</p>
+
+    <h3>Seeing or fixing your information</h3>
+    <p>You can ask to see, correct or delete the information we hold about you by emailing enquiries@shredzcollective.com.</p>
+
+    <h3>Complaints</h3>
+    <p>If you're unhappy with how we've handled your information, email us first and we'll make it right. If we can't, you can contact the Office of the Australian Information Commissioner at oaic.gov.au.</p>
+    <p class="note">Last updated December 2026.</p>
+  </div>
+</section>
+
+<script>
+(function(){
+  // coach tabs
+  var tabs=document.querySelectorAll('.tab');
+  tabs.forEach(function(t){
+    t.addEventListener('click',function(){
+      tabs.forEach(function(x){x.setAttribute('aria-selected','false');document.getElementById(x.getAttribute('aria-controls')).classList.remove('on');});
+      t.setAttribute('aria-selected','true');
+      document.getElementById(t.getAttribute('aria-controls')).classList.add('on');
+    });
+  });
+
+  // fit finder
+  var picks={};
+  var goals={lifestyle:'Lifestyle',offseason:'Offseason',prep:'Prep'};
+  var plans={
+    gold:['Gold','A live call with your coach every week, plus training, nutrition and a '],
+    silver:['Silver','Your coach reviews your check in by video every week, plus training, nutrition and a '],
+    community:['Community','A 12 week program from the app, a meal plan and macro targets, a fortnightly check in with a written response, plus full access to the community and the classroom learning library. Great if you are self driven and want the most affordable option.']
+  };
+  document.querySelectorAll('.opts').forEach(function(group){
+    group.addEventListener('click',function(e){
+      var b=e.target.closest('.opt'); if(!b) return;
+      group.querySelectorAll('.opt').forEach(function(o){o.setAttribute('aria-pressed','false');});
+      b.setAttribute('aria-pressed','true');
+      picks[group.dataset.q]=b.dataset.v;
+      show();
+    });
+  });
+  var COMMUNITY_LINK='#join-community'; // swap for the Newie Community link
+  function show(){
+    if(!picks.goal||!picks.support) return;
+    var p=plans[picks.support];
+    var text=picks.support==='community'?p[1]:p[1]+goals[picks.goal]+' check in.';
+    document.getElementById('result-title').textContent=p[0]+(picks.support==='community'?'':' with a '+goals[picks.goal]+' check in');
+    document.getElementById('result-text').textContent=text;
+    var btn=document.getElementById('result-btn');
+    if(picks.support==='community'){btn.href=COMMUNITY_LINK;btn.querySelector('span').textContent='Join Community';}
+    else{btn.href='https://tally.so/r/q5BLZG';btn.querySelector('span').textContent='Book a free discovery call';}
+    document.getElementById('result').hidden=false;
+    document.querySelectorAll('.plan').forEach(function(pl){pl.classList.remove('pick');});
+    document.getElementById('plan-'+picks.support).classList.add('pick');
+  }
+
+  // transformation photos
+  var lb=document.getElementById('lightbox');
+  function openLb(src,cap){var i=document.getElementById('lb-img');i.src=src;i.alt=cap;document.getElementById('lb-cap').textContent=cap;lb.hidden=false;document.getElementById('lb-close').focus();}
+  function closeLb(){lb.hidden=true;}
+  document.querySelectorAll('.tf').forEach(function(t){t.addEventListener('click',function(){openLb(t.dataset.src,t.dataset.cap);});});
+  document.getElementById('lb-close').addEventListener('click',closeLb);
+  lb.addEventListener('click',function(e){if(e.target===lb)closeLb();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeLb();});
+
+  // copy email
+  document.getElementById('copy').addEventListener('click',function(){
+    var note=document.getElementById('copied');
+    try{
+      navigator.clipboard.writeText('enquiries@shredzcollective.com').then(function(){note.textContent='Copied.';},function(){note.textContent='Copy failed. Select the address above instead.';});
+    }catch(e){note.textContent='Copy failed. Select the address above instead.';}
+  });
+})();
+</script>
+</body>
+</html>
