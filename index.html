@@ -363,10 +363,9 @@ footer p{color:var(--muted);font-size:.85rem}
         <span class="biz">Founding coach, Shredz Collective</span>
         <h3>Dylan Cooper</h3>
         <div class="bio">
-          <p>I'm Dylan, one of the founding coaches behind Shredz Collective. I've been training for over 6 years and have helped dozens of people transform their physiques across a range of goals and backgrounds.</p>
-          <p>Growing up, I was always smaller than everyone around me. At 17 I followed a mate into the gym and never looked back. My drive to grow eventually led me to the stage as a natural bodybuilder, where I've competed across multiple natural federations and earned my pro card.</p>
-          <p>I've been in your shoes. I spent years training on my own before finding a coach who believed in me and helped me reach a level I never thought possible. That experience shaped the coach I am today, and it's why I give every person the same support I was given.</p>
-          <p>Whether your goal is to lose fat, build muscle, transform your lifestyle or step on stage, I'll give you the structure, knowledge and support to get there.</p>
+          <p>I'm Dylan, one of the founding coaches behind Shredz Collective. Growing up I was always smaller than everyone around me, so at 17 I followed a mate into the gym and never looked back. That drive took me to the stage as a natural bodybuilder, where I earned my pro card.</p>
+          <p>I spent years training on my own before finding a coach who believed in me, and it changed everything. That's why I give every client the same support I was given.</p>
+          <p>Whether you want to lose fat, build muscle, transform your lifestyle or step on stage, I'll give you the structure, knowledge and support to get there.</p>
         </div>
         <dl class="facts">
           <div><dt>Specialties</dt><dd>Lifestyle transformations<br>Fat loss and body recomposition<br>Muscle building and hypertrophy<br>Bodybuilding and physique development</dd></div>
@@ -408,6 +407,7 @@ footer p{color:var(--muted);font-size:.85rem}
         <h3 id="result-title"></h3>
         <p id="result-text"></p>
         <div><a class="btn solid" id="result-btn" href="https://tally.so/r/q5BLZG"><span>Book a free discovery call</span></a></div>
+        <p class="note" id="result-match">Not sure which coach? Pick "Match me" on the form and we'll pair you up.</p>
       </div>
     </div>
   </div>
@@ -759,6 +759,7 @@ footer p{color:var(--muted);font-size:.85rem}
     var btn=document.getElementById('result-btn');
     if(picks.support==='community'){btn.href=COMMUNITY_LINK;btn.querySelector('span').textContent='Join Community';}
     else{btn.href='https://tally.so/r/q5BLZG';btn.querySelector('span').textContent='Book a free discovery call';}
+    document.getElementById('result-match').hidden=(picks.support==='community');
     document.getElementById('result').hidden=false;
     document.querySelectorAll('.plan').forEach(function(pl){pl.classList.remove('pick');});
     document.getElementById('plan-'+picks.support).classList.add('pick');
