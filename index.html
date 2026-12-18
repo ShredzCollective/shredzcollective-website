@@ -257,6 +257,15 @@ footer p{color:var(--muted);font-size:.85rem}
 .tf-cap b{font-family:Saira,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:#fff}
 .tf-cap span{color:var(--muted);font-size:.85rem}
 .lb-img{display:block;max-width:min(90vw,720px);max-height:78vh;width:100%;height:auto;object-fit:contain;margin:0 auto}
+/* testimonials */
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media (max-width:980px){.quotes{grid-template-columns:1fr}}
+.quote{margin:0;background:#0d0d0d;border:1px solid var(--line);border-left:4px solid var(--purple);padding:22px 20px;display:grid;gap:14px;align-content:start}
+.quote .stars{color:var(--purple-soft);letter-spacing:.2em;font-size:.95rem}
+.quote blockquote{margin:0;font-size:1.02rem;line-height:1.6;color:var(--text)}
+.quote figcaption{display:grid;gap:2px}
+.quote figcaption b{font-family:Saira,sans-serif;font-style:italic;text-transform:uppercase;letter-spacing:.04em;color:#fff}
+.quote figcaption span{color:var(--muted);font-size:.85rem}
 </style>
 </head>
 <body>
@@ -270,6 +279,7 @@ footer p{color:var(--muted);font-size:.85rem}
       <li><a href="#coaches">Coaches</a></li>
       <li><a href="#coaching">Coaching</a></li>
       <li><a href="#results">Results</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
       <li><a href="#faq">FAQ</a></li>
     </ul>
     <a class="btn solid" href="https://tally.so/r/q5BLZG"><span>Book a call</span></a>
@@ -531,6 +541,33 @@ footer p{color:var(--muted);font-size:.85rem}
         <img src="assets/results/liam.jpg" alt="Liam before and after, 8 weeks" loading="lazy">
         <span class="tf-cap"><b>Liam</b><span>8 weeks &middot; 87.4kg to 79.4kg</span></span>
       </button>
+    </div>
+  </div>
+</section>
+
+<section id="testimonials">
+  <div class="wrap">
+    <div class="head">
+      <span class="label">Testimonials</span>
+      <h2>What our clients say</h2>
+      <p class="lede">Don't just take our word for it. Here's what it's like to be coached by Shredz Collective.</p>
+    </div>
+    <div class="quotes">
+      <figure class="quote">
+        <span class="stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+        <blockquote class="todo">Client testimonial goes here. Two to four sentences in their own words.</blockquote>
+        <figcaption><b>Client name</b><span>Coached by ___ &middot; Plan or result</span></figcaption>
+      </figure>
+      <figure class="quote">
+        <span class="stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+        <blockquote class="todo">Client testimonial goes here. Two to four sentences in their own words.</blockquote>
+        <figcaption><b>Client name</b><span>Coached by ___ &middot; Plan or result</span></figcaption>
+      </figure>
+      <figure class="quote">
+        <span class="stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+        <blockquote class="todo">Client testimonial goes here. Two to four sentences in their own words.</blockquote>
+        <figcaption><b>Client name</b><span>Coached by ___ &middot; Plan or result</span></figcaption>
+      </figure>
     </div>
   </div>
 </section>
