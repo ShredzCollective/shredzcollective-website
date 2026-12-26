@@ -102,10 +102,14 @@ section{padding:72px 0;border-top:1px solid var(--line)}
 .todo{border:1px dashed #5a4a6a;color:var(--muted);padding:12px 14px;font-size:.95rem}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{border:1px solid var(--line);padding:.3em .8em;font-size:.85rem;color:var(--muted)}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
-.facts div{border-left:3px solid var(--purple);padding-left:12px}
-.facts dt{font-family:var(--label);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.facts dd{margin:4px 0 0;color:#fff}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:8px 0}
+@media (max-width:1000px){.facts{grid-template-columns:minmax(0,1fr);gap:28px}}
+.facts div{border-left:3px solid var(--purple);padding-left:16px}
+.facts dt{font-family:var(--label);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--purple-soft)}
+.facts dd{margin:12px 0 0;color:#fff}
+.facts ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.facts li{position:relative;padding-left:20px;line-height:1.4}
+.facts li::before{content:"";position:absolute;left:0;top:.45em;width:8px;height:8px;background:var(--purple);transform:skewX(var(--skew))}
 .facts dd.todo{padding:4px 8px;font-size:.85rem}
 
 /* fit finder */
@@ -340,9 +344,9 @@ footer p{color:var(--muted);font-size:.85rem}
           <p>I lead from the front, practise what I preach, and give my clients everything they need to get results they're proud of.</p>
         </div>
         <dl class="facts">
-          <div><dt>Specialties</dt><dd>Competition preparation<br>Muscle building and physique development<br>Lifestyle transformations<br>Peak week and contest presentation</dd></div>
-          <div><dt>Experience</dt><dd>10+ years in the bodybuilding industry<br>4+ years of coaching<br>Hundreds of client results</dd></div>
-          <div><dt>Comp history</dt><dd>Five time bodybuilding competitor<br>Active IFBB competitor</dd></div>
+          <div><dt>Specialties</dt><dd><ul><li>Competition preparation</li><li>Muscle building and physique development</li><li>Lifestyle transformations</li><li>Peak week and contest presentation</li></ul></dd></div>
+          <div><dt>Experience</dt><dd><ul><li>10+ years in the bodybuilding industry</li><li>4+ years of coaching</li><li>Hundreds of client results</li></ul></dd></div>
+          <div><dt>Comp history</dt><dd><ul><li>Five time bodybuilding competitor</li><li>Active IFBB competitor</li></ul></dd></div>
         </dl>
         <div><a class="btn solid" href="https://calendar.app.google/qqBew8UpYbEz5K4B6" target="_blank" rel="noopener"><span>Book a call with Jack</span></a></div>
       </div>
@@ -359,9 +363,9 @@ footer p{color:var(--muted);font-size:.85rem}
           <p>I'm big on structure, honest feedback and making the process feel simple, so you always know exactly what to do and why.</p>
         </div>
         <dl class="facts">
-          <div><dt>Specialties</dt><dd>Lifestyle transformations<br>Competition preparation<br>Fat loss and muscle building<br>Female physiology</dd></div>
-          <div><dt>Experience</dt><dd>10+ years training<br>2 years coaching<br>J3U trained coach</dd></div>
-          <div><dt>Comp history</dt><dd>2nd place, debut show<br>1st place, second show<br>Earned FMG Pro card</dd></div>
+          <div><dt>Specialties</dt><dd><ul><li>Lifestyle transformations</li><li>Competition preparation</li><li>Fat loss and muscle building</li><li>Female physiology</li></ul></dd></div>
+          <div><dt>Experience</dt><dd><ul><li>10+ years training</li><li>2 years coaching</li><li>J3U trained coach</li></ul></dd></div>
+          <div><dt>Comp history</dt><dd><ul><li>2nd place, debut show</li><li>1st place, second show</li><li>Earned FMG Pro card</li></ul></dd></div>
         </dl>
         <div><a class="btn solid" href="https://calendar.app.google/mAaeNPHskH8TH4S79"><span>Book a call with James</span></a></div>
       </div>
@@ -378,9 +382,9 @@ footer p{color:var(--muted);font-size:.85rem}
           <p>Whether you want to lose fat, build muscle, transform your lifestyle or step on stage, I'll give you the structure, knowledge and support to get there.</p>
         </div>
         <dl class="facts">
-          <div><dt>Specialties</dt><dd>Lifestyle transformations<br>Fat loss and body recomposition<br>Muscle building and hypertrophy<br>Bodybuilding and physique development</dd></div>
-          <div><dt>Experience</dt><dd>6+ years of training<br>Proven client transformations</dd></div>
-          <div><dt>Comp history</dt><dd>Natural bodybuilding competitor<br>Competed across multiple natural federations<br>ANB Pro Card holder</dd></div>
+          <div><dt>Specialties</dt><dd><ul><li>Lifestyle transformations</li><li>Fat loss and body recomposition</li><li>Muscle building and hypertrophy</li><li>Bodybuilding and physique development</li></ul></dd></div>
+          <div><dt>Experience</dt><dd><ul><li>6+ years of training</li><li>Proven client transformations</li></ul></dd></div>
+          <div><dt>Comp history</dt><dd><ul><li>Natural bodybuilding competitor</li><li>Competed across multiple natural federations</li><li>ANB Pro Card holder</li></ul></dd></div>
         </dl>
         <div><a class="btn solid" href="https://calendar.app.google/7k8bjEaEGBqo9o5p6" target="_blank" rel="noopener"><span>Book a call with Dylan</span></a></div>
       </div>
