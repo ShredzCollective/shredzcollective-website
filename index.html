@@ -262,8 +262,10 @@ footer p{color:var(--muted);font-size:.85rem}
 .tf-cap span{color:var(--muted);font-size:.85rem}
 .lb-img{display:block;max-width:min(90vw,720px);max-height:78vh;width:100%;height:auto;object-fit:contain;margin:0 auto}
 /* testimonials */
-.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-@media (max-width:980px){.quotes{grid-template-columns:1fr}}
+.quotes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.quote{grid-column:span 2}
+.quote:nth-child(n+4){grid-column:span 3}
+@media (max-width:980px){.quotes{grid-template-columns:minmax(0,1fr)}.quote,.quote:nth-child(n+4){grid-column:auto}}
 .quote{margin:0;background:#0d0d0d;border:1px solid var(--line);border-left:4px solid var(--purple);padding:22px 20px;display:grid;gap:14px;align-content:start}
 .quote .stars{color:var(--purple-soft);letter-spacing:.2em;font-size:.95rem}
 .quote blockquote{margin:0;font-size:1.02rem;line-height:1.6;color:var(--text)}
@@ -574,8 +576,16 @@ footer p{color:var(--muted);font-size:.85rem}
         <figcaption><b>Jeremy</b><span>Coached by Dylan &middot; 9 weeks</span></figcaption>
       </figure>
       <figure class="quote">
-        <blockquote class="todo">Client testimonial goes here. Two to four sentences in their own words.</blockquote>
-        <figcaption><b>Client name</b><span>Coached by ___ &middot; Plan or result</span></figcaption>
+        <blockquote>When I started coaching with Jack I hated the way I looked and felt. He's helped me get down to stage lean to compete in my very first bodybuilding show, and change my eating habits and overall mindset around food and training. Jack as a coach was everything I had been searching for and more. Fast replies, good explanations on why and a boat load of knowledge.</blockquote>
+        <figcaption><b>Deegan</b><span>Coached by Jack &middot; 30 weeks</span></figcaption>
+      </figure>
+      <figure class="quote">
+        <blockquote>I was falling out of love with the gym. I wasn't learning anything and my progress was plateauing. Now I've fallen back in love with the gym and progress has never been better. I'm watching myself grow physically and mentally as I learn every day. A lot of people believe they don't need a coach, but having someone guide you, teach you and make your gym life 10x is a step I wish I took sooner.</blockquote>
+        <figcaption><b>Riley</b><span>Coached by Dylan</span></figcaption>
+      </figure>
+      <figure class="quote">
+        <blockquote>Not only is Jack my trainer, he's genuinely become a good mate. He actually listens to everything you have to say, is super understanding, and always has great advice. He's got so much knowledge, makes you feel completely comfortable right from the start, and the energy and positivity he brings is unmatched. Just do it, you won't regret it.</blockquote>
+        <figcaption><b>Ricky</b><span>Coached by Jack</span></figcaption>
       </figure>
     </div>
   </div>
