@@ -252,14 +252,15 @@ footer p{color:var(--muted);font-size:.85rem}
 .draft{background:var(--purple);color:#fff;text-align:center;font-size:.8rem;font-weight:600;padding:6px 12px}
 
 /* transformations */
-.tf-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-@media (max-width:980px){.tf-grid{grid-template-columns:repeat(2,1fr)}}
-.tf{all:unset;cursor:pointer;display:block;background:#0d0d0d;border:1px solid var(--line);overflow:hidden;transition:border-color .2s,transform .2s}
+.tf-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+@media (max-width:980px){.tf-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media (max-width:640px){.tf-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}}
+.tf{all:unset;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-start;background:#0d0d0d;border:1px solid var(--line);overflow:hidden;transition:border-color .2s,transform .2s}
 .tf:hover,.tf:focus-visible{border-color:var(--purple);transform:translateY(-2px)}
 .tf img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
-.tf-cap{display:grid;gap:2px;padding:10px 12px}
-.tf-cap b{font-family:Saira,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:#fff}
-.tf-cap span{color:var(--muted);font-size:.85rem}
+.tf-cap{display:grid;gap:1px;padding:8px 9px 9px}
+.tf-cap b{font-size:.92rem;font-family:Saira,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:#fff}
+.tf-cap span{color:var(--muted);font-size:.75rem;line-height:1.35}
 .lb-img{display:block;max-width:min(90vw,720px);max-height:78vh;width:100%;height:auto;object-fit:contain;margin:0 auto}
 /* testimonials */
 .quotes{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
@@ -506,61 +507,61 @@ footer p{color:var(--muted);font-size:.85rem}
       <p class="lede">Real clients, real results. Fat loss, muscle gain and stage ready, all coached by Shredz Collective. Tap any photo to see it bigger.</p>
     </div>
     <div class="tf-grid">
-      <button class="tf" type="button" data-src="assets/results/james.jpg" data-cap="James, 130 weeks. Lean to stage ready.">
-        <img src="assets/results/james.jpg" alt="James before and after, 130 weeks" loading="lazy">
-        <span class="tf-cap"><b>James</b><span>130 weeks &middot; Lean to stage ready</span></span>
-      </button>
       <button class="tf" type="button" data-src="assets/results/caine.jpg" data-cap="Caine, 82 weeks. 116kg to 74kg.">
         <img src="assets/results/caine.jpg" alt="Caine before and after, 82 weeks" loading="lazy">
-        <span class="tf-cap"><b>Caine</b><span>82 weeks &middot; 116kg to 74kg</span></span>
+        <span class="tf-cap"><b>Caine</b><span>116kg to 74kg</span></span>
       </button>
       <button class="tf" type="button" data-src="assets/results/ethan.jpg" data-cap="Ethan, 111 weeks. 84kg to 74kg.">
         <img src="assets/results/ethan.jpg" alt="Ethan before and after, 111 weeks" loading="lazy">
-        <span class="tf-cap"><b>Ethan</b><span>111 weeks &middot; 84kg to 74kg</span></span>
+        <span class="tf-cap"><b>Ethan</b><span>84kg to 74kg</span></span>
       </button>
       <button class="tf" type="button" data-src="assets/results/richie.jpg" data-cap="Richie, 90 weeks. 94kg to 101kg.">
         <img src="assets/results/richie.jpg" alt="Richie before and after, 90 weeks" loading="lazy">
-        <span class="tf-cap"><b>Richie</b><span>90 weeks &middot; 94kg to 101kg</span></span>
+        <span class="tf-cap"><b>Richie</b><span>94kg to 101kg</span></span>
       </button>
       <button class="tf" type="button" data-src="assets/results/callum.jpg" data-cap="Callum, 67 weeks. Lean and conditioned.">
         <img src="assets/results/callum.jpg" alt="Callum before and after, 67 weeks" loading="lazy">
-        <span class="tf-cap"><b>Callum</b><span>67 weeks &middot; Lean and conditioned</span></span>
+        <span class="tf-cap"><b>Callum</b><span>Lean and conditioned</span></span>
       </button>
       <button class="tf" type="button" data-src="assets/results/deegan.jpg" data-cap="Deegan, 30 weeks. 84kg to 65kg.">
         <img src="assets/results/deegan.jpg" alt="Deegan before and after, 30 weeks" loading="lazy">
-        <span class="tf-cap"><b>Deegan</b><span>30 weeks &middot; 84kg to 65kg</span></span>
+        <span class="tf-cap"><b>Deegan</b><span>84kg to 65kg</span></span>
       </button>
       <button class="tf" type="button" data-src="assets/results/lauren.jpg" data-cap="Lauren, 109 weeks. Shape and glutes.">
         <img src="assets/results/lauren.jpg" alt="Lauren before and after, 109 weeks" loading="lazy">
-        <span class="tf-cap"><b>Lauren</b><span>109 weeks &middot; Shape and glutes</span></span>
+        <span class="tf-cap"><b>Lauren</b><span>Shape and glutes</span></span>
       </button>
       <button class="tf" type="button" data-src="assets/results/tamara.jpg" data-cap="Tamara, 9 weeks. 54.7kg to 57.2kg.">
         <img src="assets/results/tamara.jpg" alt="Tamara before and after, 9 weeks" loading="lazy">
-        <span class="tf-cap"><b>Tamara</b><span>9 weeks &middot; 54.7kg to 57.2kg</span></span>
+        <span class="tf-cap"><b>Tamara</b><span>54.7kg to 57.2kg</span></span>
       </button>
       <button class="tf" type="button" data-src="assets/results/brooke.jpg" data-cap="Brooke, 44 weeks. 69.2kg to 60kg.">
         <img src="assets/results/brooke.jpg" alt="Brooke before and after, 44 weeks" loading="lazy">
-        <span class="tf-cap"><b>Brooke</b><span>44 weeks &middot; 69.2kg to 60kg</span></span>
+        <span class="tf-cap"><b>Brooke</b><span>69.2kg to 60kg</span></span>
+      </button>
+      <button class="tf" type="button" data-src="assets/results/james.jpg" data-cap="James, 130 weeks. Lean to stage ready.">
+        <img src="assets/results/james.jpg" alt="James before and after, 130 weeks" loading="lazy">
+        <span class="tf-cap"><b>James</b><span>Lean to stage ready</span></span>
       </button>
       <button class="tf" type="button" data-src="assets/results/reece.jpg" data-cap="Reece, 15 weeks. 89kg to 87kg.">
         <img src="assets/results/reece.jpg" alt="Reece before and after, 15 weeks" loading="lazy">
-        <span class="tf-cap"><b>Reece</b><span>15 weeks &middot; 89kg to 87kg</span></span>
+        <span class="tf-cap"><b>Reece</b><span>89kg to 87kg</span></span>
       </button>
       <button class="tf" type="button" data-src="assets/results/jordan.jpg" data-cap="Jordan, 19 weeks. 100.3kg to 85.7kg.">
         <img src="assets/results/jordan.jpg" alt="Jordan before and after, 19 weeks" loading="lazy">
-        <span class="tf-cap"><b>Jordan</b><span>19 weeks &middot; 100.3kg to 85.7kg</span></span>
+        <span class="tf-cap"><b>Jordan</b><span>100.3kg to 85.7kg</span></span>
       </button>
       <button class="tf" type="button" data-src="assets/results/liam.jpg" data-cap="Liam, 8 weeks. 87.4kg to 79.4kg.">
         <img src="assets/results/liam.jpg" alt="Liam before and after, 8 weeks" loading="lazy">
-        <span class="tf-cap"><b>Liam</b><span>8 weeks &middot; 87.4kg to 79.4kg</span></span>
+        <span class="tf-cap"><b>Liam</b><span>87.4kg to 79.4kg</span></span>
       </button>
       <button class="tf" type="button" data-src="assets/results/archie.jpg" data-cap="Archie, 7 weeks. 81.7kg to 79kg.">
         <img src="assets/results/archie.jpg" alt="Archie before and after, 7 weeks" loading="lazy">
-        <span class="tf-cap"><b>Archie</b><span>7 weeks &middot; 81.7kg to 79kg</span></span>
+        <span class="tf-cap"><b>Archie</b><span>81.7kg to 79kg</span></span>
       </button>
       <button class="tf" type="button" data-src="assets/results/jeremy.jpg" data-cap="Jeremy, 9 weeks. 69kg to 69.3kg.">
         <img src="assets/results/jeremy.jpg" alt="Jeremy before and after, 9 weeks" loading="lazy">
-        <span class="tf-cap"><b>Jeremy</b><span>9 weeks &middot; 69kg to 69.3kg</span></span>
+        <span class="tf-cap"><b>Jeremy</b><span>69kg to 69.3kg</span></span>
       </button>
     </div>
   </div>
