@@ -262,10 +262,17 @@ footer p{color:var(--muted);font-size:.85rem}
 .tf-cap span{color:var(--muted);font-size:.85rem}
 .lb-img{display:block;max-width:min(90vw,720px);max-height:78vh;width:100%;height:auto;object-fit:contain;margin:0 auto}
 /* testimonials */
-.quotes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
-.quote{grid-column:span 2}
-.quote:nth-child(n+4){grid-column:span 3}
-@media (max-width:980px){.quotes{grid-template-columns:minmax(0,1fr)}.quote,.quote:nth-child(n+4){grid-column:auto}}
+.quotes{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.quotes::-webkit-scrollbar{display:none}
+.quote{flex:0 0 calc((100% - 48px)/2.5);scroll-snap-align:start}
+@media (max-width:980px){.quote{flex-basis:60%}}
+@media (max-width:640px){.quote{flex-basis:86%}}
+.qnav{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:18px}
+.qnav span{color:var(--muted);font-size:.9rem}
+.qnav div{display:flex;gap:10px}
+.qnav button{width:48px;height:48px;border:1px solid var(--purple);background:transparent;color:#fff;font-size:1.3rem;line-height:1;cursor:pointer}
+.qnav button:hover{background:var(--purple)}
+.qnav button:disabled{opacity:.35;cursor:default;background:transparent}
 .quote{margin:0;background:#0d0d0d;border:1px solid var(--line);border-left:4px solid var(--purple);padding:22px 20px;display:grid;gap:14px;align-content:start}
 .quote .stars{color:var(--purple-soft);letter-spacing:.2em;font-size:.95rem}
 .quote blockquote{margin:0;font-size:1.02rem;line-height:1.6;color:var(--text)}
@@ -566,7 +573,7 @@ footer p{color:var(--muted);font-size:.85rem}
       <h2>What our clients say</h2>
       <p class="lede">Don't just take our word for it. Here's what it's like to be coached by Shredz Collective.</p>
     </div>
-    <div class="quotes">
+    <div class="quotes" id="quotes" tabindex="0" role="region" aria-label="Client reviews, swipe across">
       <figure class="quote">
         <blockquote>I was lost and stuck in the same cycle. I'd actually decided this was just life now, and my body was slowing down because I was getting older. Now I eat to fuel, I train with purpose and I love every day of the week. James is so passionate about bettering his clients, and he's always tweaking the tiniest things that make a huge difference. It will change your life. Don't put it off any longer, I promise!</blockquote>
         <figcaption><b>Brooke S</b><span>Coached by James &middot; Down 9.2kg in 44 weeks</span></figcaption>
@@ -588,6 +595,7 @@ footer p{color:var(--muted);font-size:.85rem}
         <figcaption><b>Ricky</b><span>Coached by Jack</span></figcaption>
       </figure>
     </div>
+    <div class="qnav"><span>Swipe to read more</span><div><button type="button" id="q-prev" aria-label="Previous review" disabled>&larr;</button><button type="button" id="q-next" aria-label="Next review">&rarr;</button></div></div>
   </div>
 </section>
 
@@ -827,6 +835,16 @@ footer p{color:var(--muted);font-size:.85rem}
       navigator.clipboard.writeText('enquiries@shredzcollective.com').then(function(){note.textContent='Copied.';},function(){note.textContent='Copy failed. Select the address above instead.';});
     }catch(e){note.textContent='Copy failed. Select the address above instead.';}
   });
+})();
+
+(function(){
+  var q=document.getElementById('quotes'),p=document.getElementById('q-prev'),n=document.getElementById('q-next');
+  if(!q||!p||!n)return;
+  function step(){return q.children[1].offsetLeft-q.children[0].offsetLeft;}
+  function upd(){p.disabled=q.scrollLeft<8;n.disabled=q.scrollLeft>q.scrollWidth-q.clientWidth-8;}
+  function go(d){q.scrollBy({left:d*step(),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});}
+  p.onclick=function(){go(-1);};n.onclick=function(){go(1);};
+  q.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
 })();
 </script>
 </body>
