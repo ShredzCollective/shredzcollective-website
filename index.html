@@ -805,10 +805,10 @@ footer p{color:var(--muted);font-size:.85rem}
 
   // fit finder
   var picks={};
-  var goals={lifestyle:'Lifestyle',offseason:'Offseason',prep:'Prep'};
+  var goals={lifestyle:'a Lifestyle',offseason:'an Offseason',prep:'a Prep'};
   var plans={
-    gold:['Gold','A live call with your coach every week, plus training, nutrition and a '],
-    silver:['Silver','Your coach reviews your check in by video every week, plus training, nutrition and a '],
+    gold:['Gold','A live call with your coach every week, plus training, nutrition and '],
+    silver:['Silver','Your coach reviews your check in by video every week, plus training, nutrition and '],
     community:['Community','A 12 week program from the app, a meal plan and macro targets, a fortnightly check in with a written response, plus full access to the community and the classroom learning library. Great if you are self driven and want the most affordable option.']
   };
   document.querySelectorAll('.opts').forEach(function(group){
@@ -825,7 +825,7 @@ footer p{color:var(--muted);font-size:.85rem}
     if(!picks.goal||!picks.support) return;
     var p=plans[picks.support];
     var text=picks.support==='community'?p[1]:p[1]+goals[picks.goal]+' check in.';
-    document.getElementById('result-title').textContent=p[0]+(picks.support==='community'?'':' with a '+goals[picks.goal]+' check in');
+    document.getElementById('result-title').textContent=p[0]+(picks.support==='community'?'':' with '+goals[picks.goal]+' check in');
     document.getElementById('result-text').textContent=text;
     var btn=document.getElementById('result-btn');
     if(picks.support==='community'){btn.href=COMMUNITY_LINK;btn.querySelector('span').textContent='Join Community';}
